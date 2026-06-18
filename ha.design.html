@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ExpenseLedger | Corporate Travel</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#eceef0",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed": "#0d1c2f",
+                        "on-background": "#191c1e",
+                        "on-primary-fixed": "#111c2d",
+                        "inverse-primary": "#bcc7de",
+                        "surface": "#f7f9fb",
+                        "on-secondary-container": "#57657b",
+                        "primary-container": "#1e293b",
+                        "on-tertiary-container": "#8191a9",
+                        "secondary": "#515f74",
+                        "outline-variant": "#c5c6cd",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed": "#d3e4fe",
+                        "on-secondary-fixed-variant": "#3a485c",
+                        "tertiary-container": "#1a2a3e",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed": "#d8e3fb",
+                        "secondary-container": "#d5e3fd",
+                        "on-tertiary-fixed": "#0b1c30",
+                        "outline": "#75777d",
+                        "on-surface": "#191c1e",
+                        "secondary-fixed": "#d5e3fd",
+                        "surface-container-highest": "#e0e3e5",
+                        "surface-tint": "#545f73",
+                        "primary-fixed-dim": "#bcc7de",
+                        "on-error": "#ffffff",
+                        "tertiary": "#041528",
+                        "on-primary-fixed-variant": "#3c475a",
+                        "inverse-surface": "#2d3133",
+                        "background": "#f7f9fb",
+                        "on-secondary": "#ffffff",
+                        "on-surface-variant": "#45474c",
+                        "tertiary-fixed-dim": "#b7c8e1",
+                        "inverse-on-surface": "#eff1f3",
+                        "surface-container-high": "#e6e8ea",
+                        "on-tertiary-fixed-variant": "#38485d",
+                        "secondary-fixed-dim": "#b9c7e0",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#d8dadc",
+                        "surface-bright": "#f7f9fb",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#e0e3e5",
+                        "surface-container-low": "#f2f4f6",
+                        "error": "#ba1a1a",
+                        "on-primary-container": "#8590a6",
+                        "primary": "#091426"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "table-cell-padding-y": "8px",
+                        "container-max-width": "1440px",
+                        "gutter": "16px",
+                        "table-cell-padding-x": "12px",
+                        "margin-mobile": "16px",
+                        "unit": "4px",
+                        "margin-desktop": "32px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "tabular-nums": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "tabular-nums": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "headline-lg": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f7f9fb; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #cbd5e1; }
+        .ledger-row:hover { background-color: #f1f5f9; }
+        .sticky-header { position: sticky; top: 0; z-index: 10; }
+    </style>
+</head>
+<body class="flex min-h-screen">
+<!-- SideNavBar Shell -->
+<aside class="hidden md:flex flex-col h-screen w-64 bg-surface-container-low border-r border-outline-variant py-6 fixed left-0 top-0 z-50">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary flex items-center justify-center rounded">
+<span class="material-symbols-outlined text-on-primary">corporate_fare</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface">Corporate Travel</h1>
+<p class="font-label-caps text-label-caps text-on-tertiary-container">Enterprise Tier</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-3 space-y-1">
+<div class="group cursor-pointer flex items-center gap-3 px-3 py-2 text-on-secondary-fixed-variant hover:bg-surface-container-high transition-all rounded font-label-caps text-label-caps">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</div>
+<div class="group cursor-pointer flex items-center gap-3 px-3 py-2 bg-secondary-container text-on-secondary-container font-bold rounded font-label-caps text-label-caps">
+<span class="material-symbols-outlined">receipt_long</span>
+<span>Expenses</span>
+</div>
+<div class="group cursor-pointer flex items-center gap-3 px-3 py-2 text-on-secondary-fixed-variant hover:bg-surface-container-high transition-all rounded font-label-caps text-label-caps">
+<span class="material-symbols-outlined">assessment</span>
+<span>Reports</span>
+</div>
+<div class="group cursor-pointer flex items-center gap-3 px-3 py-2 text-on-secondary-fixed-variant hover:bg-surface-container-high transition-all rounded font-label-caps text-label-caps">
+<span class="material-symbols-outlined">store</span>
+<span>Vendors</span>
+</div>
+<div class="group cursor-pointer flex items-center gap-3 px-3 py-2 text-on-secondary-fixed-variant hover:bg-surface-container-high transition-all rounded font-label-caps text-label-caps">
+<span class="material-symbols-outlined">policy</span>
+<span>Policy</span>
+</div>
+</nav>
+<div class="px-3 pt-6 border-t border-outline-variant space-y-1">
+<div class="group cursor-pointer flex items-center gap-3 px-3 py-2 text-on-secondary-fixed-variant hover:bg-surface-container-high transition-all rounded font-label-caps text-label-caps">
+<span class="material-symbols-outlined">help</span>
+<span>Help Center</span>
+</div>
+<div class="group cursor-pointer flex items-center gap-3 px-3 py-2 text-on-secondary-fixed-variant hover:bg-surface-container-high transition-all rounded font-label-caps text-label-caps">
+<span class="material-symbols-outlined">logout</span>
+<span>Logout</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-64 flex flex-col min-h-screen overflow-x-hidden">
+<!-- TopNavBar Shell -->
+<header class="flex justify-between items-center w-full px-margin-desktop sticky top-0 z-40 bg-surface border-b border-outline-variant h-16">
+<div class="flex items-center gap-6">
+<span class="font-headline-md text-headline-md font-bold text-primary">ExpenseLedger</span>
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="bg-surface-container-low border border-outline-variant rounded-lg pl-10 pr-4 py-1.5 text-body-md font-body-md w-64 focus:outline-none focus:ring-2 focus:ring-primary-container" placeholder="Search entries..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined p-2 text-secondary hover:bg-surface-container transition-colors rounded-full cursor-pointer">notifications</button>
+<button class="material-symbols-outlined p-2 text-secondary hover:bg-surface-container transition-colors rounded-full cursor-pointer">settings</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant ml-2">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a corporate financial manager in a modern office, soft natural lighting, high-end photography, professional attire, neutral tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmetdm8mdrxrF8KBitsst4Lzt2gJFtc00035yg4tCeUvstqZyIwutrHsPf2b3ZT7kmVLqVoIY5etOTi3-o98YCAx4VyxQVrf-5fsjrLNm-K-WNIhpMhsV1ed2C_f9OjfRBx0lQEd515c9XsqGcYN5bVbcnfyXheHJAN3Sw0w6xEgsS9FRtJAgEyBKHYVKhc1rBDHLjcZ6OztdsVBR5rGBoBDmJ9W5JW0ZiQ2cVDRH7-EiReI5_5hKW2b7_pA2zTzWqPe8wxB5lUiQ"/>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="p-margin-desktop space-y-6">
+<!-- Summary Stats Bento Row -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+<div class="bg-surface-container-lowest border border-outline-variant p-4 rounded-xl flex items-center justify-between">
+<div>
+<p class="text-on-secondary-container font-label-caps text-label-caps">Total Reimbursable</p>
+<p class="font-headline-lg text-headline-lg mt-1">$42,850.20</p>
+</div>
+<span class="material-symbols-outlined text-primary bg-primary-fixed p-2 rounded-lg">account_balance_wallet</span>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-4 rounded-xl flex items-center justify-between">
+<div>
+<p class="text-on-secondary-container font-label-caps text-label-caps">Pending Approval</p>
+<p class="font-headline-lg text-headline-lg mt-1">124</p>
+</div>
+<span class="material-symbols-outlined text-amber-700 bg-amber-100 p-2 rounded-lg">pending_actions</span>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-4 rounded-xl flex items-center justify-between">
+<div>
+<p class="text-on-secondary-container font-label-caps text-label-caps">Avg. Trip Cost</p>
+<p class="font-headline-lg text-headline-lg mt-1">$1,240</p>
+</div>
+<span class="material-symbols-outlined text-secondary bg-secondary-fixed p-2 rounded-lg">analytics</span>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-4 rounded-xl flex items-center justify-between">
+<div>
+<p class="text-on-secondary-container font-label-caps text-label-caps">Policy Breaches</p>
+<p class="font-headline-lg text-headline-lg mt-1 text-error">2</p>
+</div>
+<span class="material-symbols-outlined text-on-error bg-error p-2 rounded-lg">warning</span>
+</div>
+</div>
+<!-- Table Controls Row -->
+<div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 bg-surface-container-lowest border border-outline-variant p-4 rounded-xl">
+<div class="flex flex-wrap gap-3">
+<div class="flex flex-col">
+<label class="font-label-caps text-[10px] text-outline uppercase mb-1">Status</label>
+<select class="bg-surface border border-outline-variant rounded px-3 py-1.5 text-body-sm focus:ring-primary-container">
+<option>All Statuses</option>
+<option>Approved</option>
+<option>Pending</option>
+<option>Rejected</option>
+</select>
+</div>
+<div class="flex flex-col">
+<label class="font-label-caps text-[10px] text-outline uppercase mb-1">Date Range</label>
+<select class="bg-surface border border-outline-variant rounded px-3 py-1.5 text-body-sm focus:ring-primary-container">
+<option>Last 30 Days</option>
+<option>Last Quarter</option>
+<option>Custom Range</option>
+</select>
+</div>
+<div class="flex flex-col">
+<label class="font-label-caps text-[10px] text-outline uppercase mb-1">Category</label>
+<select class="bg-surface border border-outline-variant rounded px-3 py-1.5 text-body-sm focus:ring-primary-container">
+<option>All Categories</option>
+<option>Lodging</option>
+<option>Transportation</option>
+<option>Meals</option>
+</select>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 px-4 py-2 border border-outline-variant rounded-lg text-body-sm font-medium hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-sm">download</span>
+                        Export to CSV
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded-lg text-body-sm font-medium hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-sm">add</span>
+                        New Expense
+                    </button>
+</div>
+</div>
+<!-- Ledger Table Container -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low sticky-header border-b border-outline-variant">
+<th class="px-table-cell-padding-x py-3 font-label-caps text-label-caps text-on-tertiary-container uppercase">Date</th>
+<th class="px-table-cell-padding-x py-3 font-label-caps text-label-caps text-on-tertiary-container uppercase">Employee</th>
+<th class="px-table-cell-padding-x py-3 font-label-caps text-label-caps text-on-tertiary-container uppercase">Category</th>
+<th class="px-table-cell-padding-x py-3 font-label-caps text-label-caps text-on-tertiary-container uppercase">Trip Name</th>
+<th class="px-table-cell-padding-x py-3 font-label-caps text-label-caps text-on-tertiary-container uppercase text-right">Amount</th>
+<th class="px-table-cell-padding-x py-3 font-label-caps text-label-caps text-on-tertiary-container uppercase">Status</th>
+<th class="px-table-cell-padding-x py-3 font-label-caps text-label-caps text-on-tertiary-container uppercase text-center">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Row 1 -->
+<tr class="ledger-row transition-colors">
+<td class="px-table-cell-padding-x py-table-cell-padding-y font-tabular-nums text-tabular-nums">Oct 24, 2023</td>
+<td class="px-table-cell-padding-x py-table-cell-padding-y">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-primary-fixed flex items-center justify-center text-[10px] font-bold">JD</div>
+<span class="text-body-sm font-medium">Jane Doe</span>
+</div>
+</td>
+<td class="px-table-cell-padding-x py-table-cell-padding-y">
+<span class="inline-flex items-center gap-1.5 text-body-sm text-secondary">
+<span class="material-symbols-outlined text-lg">flight</span> Airfare
+                                    </span>
+</td>
+<td class="px-table-cell-padding-x py-table-cell-padding-y text-body-sm">Q4 Sales Summit - London</td>
+<td class="px-table-cell-padding-x py-table-cell-padding-y font-tabular-nums text-tabular-nums text-right font-bold">$1,420.50</td>
+<td class="px-table-cell-padding-x py-table-cell-padding-y">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-green-100 text-green-800">
+<span class="w-1.5 h-1.5 rounded-full bg-green-600 mr-1.5"></span> APPROVED
+                                    </span>
+</td>
+<td class="px-table-cell-padding-x py-table-cell-padding-y text-center">
+<button class="material-symbols-outlined text-outline hover:text-primary transition-colors text-lg">more_vert</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="ledger-row transition-colors">
+<td class="px-table-cell-padding-x py-table-cell-padding-y font-tabular-nums text-tabular-nums">Oct 23, 2023</td>
+<td class="px-table-cell-padding-x py-table-cell-padding-y">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-secondary-fixed flex items-center justify-center text-[10px] font-bold">MS</div>
+<span class="text-body-sm font-medium">Mark Smith</span>
+</div>
+</td>
+<td class="px-table-cell-padding-x py-table-cell-padding-y">
+<span class="inline-flex items-center gap-1.5 text-body-sm text-secondary">
+<span class="material-symbols-outlined text-lg">hotel</span> Lodging
+                                    </span>
+</td>
+<td class="px-table-cell-padding-x py-table-cell-padding-y text-body-sm">Client Onboarding - NYC</td>
+<td class="px-table-cell-padding-x py-table-cell-padding-y font-tabular-nums text-tabular-nums text-right font-bold">$840.00</td>
+<td class="px-table-cell-padding-x py-table-cell-padding-y">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-amber-100 text-amber-800">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-600 mr-1.5"></span> PENDING
+                                    </span>
+</td>
+<td class="px-table-cell-padding-x py-table-cell-padding-y text-center">
+<button class="material-symbols-outlined text-outline hover:text-primary transition-colors text-lg">more_vert</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="ledger-row transition-colors">
+<td class="px-table-cell-padding-x py-table-cell-padding-y font-tabular-nums text-tabular-nums">Oct 22, 2023</td>
+<td class="px-table-cell-padding-x py-table-cell-padding-y">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-tertiary-fixed flex items-center justify-center text-[10px] font-bold">AL</div>
+<span class="text-body-sm font-medium">Alice Lee</span>
+</div>
+</td>
+<td class="px-table-cell-padding-x py-table-cell-padding-y">
+<span class="inline-flex items-center gap-1.5 text-body-sm text-secondary">
+<span class="material-symbols-outlined text-lg">restaurant</span> Meals
+                                    </span>
+</td>
+<td class="px-table-cell-padding-x py-table-cell-padding-y text-body-sm">Regional Tech Conf</td>
+<td class="px-table-cell-padding-x py-table-cell-padding-y font-tabular-nums text-tabular-nums text-right font-bold">$125.40</td>
+<td class="px-table-cell-padding-x py-table-cell-padding-y">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-red-100 text-red-800">
+<span class="w-1.5 h-1.5 rounded-full bg-red-600 mr-1.5"></span> REJECTED
+                                    </span>
+</td>
+<td class="px-table-cell-padding-x py-table-cell-padding-y text-center">
+<button class="material-symbols-outlined text-outline hover:text-primary transition-colors text-lg">more_vert</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="ledger-row transition-colors">
+<td class="px-table-cell-padding-x py-table-cell-padding-y font-tabular-nums text-tabular-nums">Oct 21, 2023</td>
+<td class="px-table-cell-padding-x py-table-cell-padding-y">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-primary-fixed-dim flex items-center justify-center text-[10px] font-bold">RB</div>
+<span class="text-body-sm font-medium">Robert Brown</span>
+</div>
+</td>
+<td class="px-table-cell-padding-x py-table-cell-padding-y">
+<span class="inline-flex items-center gap-1.5 text-body-sm text-secondary">
+<span class="material-symbols-outlined text-lg">commute</span> Ground
+                                    </span>
+</td>
+<td class="px-table-cell-padding-x py-table-cell-padding-y text-body-sm">Supplier Audit - Ohio</td>
+<td class="px-table-cell-padding-x py-table-cell-padding-y font-tabular-nums text-tabular-nums text-right font-bold">$68.20</td>
+<td class="px-table-cell-padding-x py-table-cell-padding-y">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-green-100 text-green-800">
+<span class="w-1.5 h-1.5 rounded-full bg-green-600 mr-1.5"></span> APPROVED
+                                    </span>
+</td>
+<td class="px-table-cell-padding-x py-table-cell-padding-y text-center">
+<button class="material-symbols-outlined text-outline hover:text-primary transition-colors text-lg">more_vert</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="ledger-row transition-colors">
+<td class="px-table-cell-padding-x py-table-cell-padding-y font-tabular-nums text-tabular-nums">Oct 20, 2023</td>
+<td class="px-table-cell-padding-x py-table-cell-padding-y">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-secondary-fixed-dim flex items-center justify-center text-[10px] font-bold">KV</div>
+<span class="text-body-sm font-medium">Kate Vance</span>
+</div>
+</td>
+<td class="px-table-cell-padding-x py-table-cell-padding-y">
+<span class="inline-flex items-center gap-1.5 text-body-sm text-secondary">
+<span class="material-symbols-outlined text-lg">receipt</span> Miscellaneous
+                                    </span>
+</td>
+<td class="px-table-cell-padding-x py-table-cell-padding-y text-body-sm">Internal Workshop</td>
+<td class="px-table-cell-padding-x py-table-cell-padding-y font-tabular-nums text-tabular-nums text-right font-bold">$450.00</td>
+<td class="px-table-cell-padding-x py-table-cell-padding-y">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-amber-100 text-amber-800">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-600 mr-1.5"></span> PENDING
+                                    </span>
+</td>
+<td class="px-table-cell-padding-x py-table-cell-padding-y text-center">
+<button class="material-symbols-outlined text-outline hover:text-primary transition-colors text-lg">more_vert</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="flex items-center justify-between px-6 py-4 bg-surface-container-low border-t border-outline-variant">
+<p class="text-body-sm text-secondary">Showing 1 to 5 of 1,248 entries</p>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1 border border-outline-variant rounded hover:bg-surface-container transition-colors disabled:opacity-50" disabled="">Previous</button>
+<button class="px-3 py-1 bg-primary text-on-primary rounded border border-primary">1</button>
+<button class="px-3 py-1 border border-outline-variant rounded hover:bg-surface-container transition-colors">2</button>
+<button class="px-3 py-1 border border-outline-variant rounded hover:bg-surface-container transition-colors">3</button>
+<button class="px-3 py-1 border border-outline-variant rounded hover:bg-surface-container transition-colors">Next</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Micro-interaction: Table row highlighting
+        document.querySelectorAll('.ledger-row').forEach(row => {
+            row.addEventListener('click', () => {
+                // Future expansion: open detail view
+                console.log('Row clicked');
+            });
+        });
+
+        // Simple Search Filter Simulation
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            document.querySelectorAll('.ledger-row').forEach(row => {
+                const text = row.innerText.toLowerCase();
+                row.style.display = text.includes(term) ? '' : 'none';
+            });
+        });
+    </script>
+</body></html>
